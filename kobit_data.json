@@ -1,10 +1,10 @@
 {
   "okul_adi": "KOBİT Ortaokulu",
   "alt_baslik": "Kat Bazlı Okul Bilgi ve Takip Sistemi",
-  "son_guncelleme": "15.12.2026 23:27:16",
+  "son_guncelleme": "15.12.2026 23:27:27",
   "logolar": {
-    "sol_logo": "",
-    "sag_logo": ""
+    "sol_logo": "C:\\Users\\Ağaçkesen\\Desktop\\umut baba piro\\cod\\pyhton\\kobit\\kobit_logolar\\sol_logo.png",
+    "sag_logo": "C:\\Users\\Ağaçkesen\\Desktop\\umut baba piro\\cod\\pyhton\\kobit\\kobit_logolar\\sag_logo.png"
   },
   "ogretmenler": [
     {
@@ -161,6 +161,16 @@
     }
   },
   "islem_gecmisi": [
+    {
+      "zaman": "15.12.2026 23:27:27",
+      "kullanici": "Okul Müdürü",
+      "islem": "Logo güncellendi: milli.png"
+    },
+    {
+      "zaman": "15.12.2026 23:27:24",
+      "kullanici": "Okul Müdürü",
+      "islem": "Logo güncellendi: eso.png"
+    },
     {
       "zaman": "15.12.2026 23:27:16",
       "kullanici": "Okul Müdürü",

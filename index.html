@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>KOBİT — Kat Bazlı Okul Bilgi ve Takip Sistemi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .cam-efekt { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+        @keyframes modalAcilis {
+            from { opacity: 0; transform: translateY(20px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .animate-modal { animation: modalAcilis 0.22s ease-out forwards; }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen pb-12 select-none">
+
+    <!-- Üst Başlık: MEB Logosu + Okul Logosu + KOBİT + Canlı Saat & QR Butonu -->
+    <header class="bg-slate-900/95 text-white shadow-lg sticky top-0 z-40 cam-efekt border-b border-slate-800">
+        <div class="max-w-5xl mx-auto px-3 sm:px-5 py-3 flex items-center justify-between gap-2">
+            
+            <!-- Sol Kısım: Logolar ve KOBİT Başlığı -->
+            <div class="flex items-center space-x-2.5 sm:space-x-3">
+                
+                <!-- MEB Logosu -->
+                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white p-1 flex items-center justify-center shadow-md shrink-0 overflow-hidden ring-2 ring-slate-700" title="Milli Eğitim Bakanlığı">
+                    <img src="img/milli.png" alt="MEB" class="w-full h-full object-contain"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="hidden flex-col items-center justify-center text-red-600 font-extrabold text-[10px] leading-none">
+                        <i class="fa-solid fa-star-and-crescent text-sm"></i>
+                        <span class="mt-0.5">MEB</span>
+                    </div>
+                </div>
+
+                <!-- Okul Logosu -->
+                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white p-1 flex items-center justify-center shadow-md shrink-0 overflow-hidden ring-2 ring-slate-700" title="Okul Logosu">
+                    <img src="img/eso.png" alt="Okul" class="w-full h-full object-contain"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="hidden flex-col items-center justify-center text-blue-700 font-extrabold text-[10px] leading-none">
+                        <i class="fa-solid fa-graduation-cap text-sm"></i>
+                        <span class="mt-0.5">OKUL</span>
+                    </div>
+                </div>
+
+                <!-- KOBİT Başlığı -->
+                <div class="border-l border-slate-700 pl-2.5 sm:pl-3">
+                    <div class="flex items-center space-x-2">
+                        <h1 id="ust-okul-adi" class="text-base sm:text-lg font-extrabold tracking-wider text-white">KOBİT</h1>
+                        <span id="baglanti-rozet" class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] px-2 py-0.5 rounded-full font-semibold hidden sm:inline-flex items-center">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mr-1.5 animate-pulse"></span>Canlı Bağlı
+                        </span>
+                    </div>
+                    <p id="ust-alt-baslik" class="text-[11px] text-slate-400 leading-tight">Kat Bazlı Okul Bilgi ve Takip Sistemi</p>
+                </div>
+            </div>
+
+            <!-- Sağ Kısım: QR Kod Gösterici, Aktif Kat Rozeti ve Canlı Tarih/Saat -->
+            <div class="flex items-center space-x-2 sm:space-x-3 shrink-0">
+                <button onclick="qrModalAc()" class="bg-slate-800 hover:bg-blue-600 text-slate-200 hover:text-white p-2.5 rounded-xl border border-slate-700 transition flex items-center space-x-1.5 text-xs font-bold shadow" title="Bu Katın QR Kodunu Göster">
+                    <i class="fa-solid fa-qrcode text-base"></i>
+                    <span class="hidden md:inline">Kat QR</span>
+                </button>
+
+                <div class="text-right">
+                    <span id="kat-rozet" class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs sm:text-sm font-extrabold px-3.5 py-1.5 rounded-full shadow-md inline-block">
+                        ZEMİN KAT
+                    </span>
+                    <div class="flex items-center justify-end space-x-1.5 text-[10px] sm:text-[11px] text-slate-400 mt-1 font-medium">
+                        <span id="tarih-bilgi"></span>
+                        <span>•</span>
+                        <span id="canli-saat" class="text-blue-400 font-bold font-mono">00:00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-3 sm:px-5 mt-4 space-y-4">
+
+        <!-- 5 Kat Seçici -->
+        <div class="bg-white p-3 rounded-2xl shadow-sm border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="flex items-center space-x-2">
+                <div class="bg-blue-50 text-blue-600 p-2 rounded-lg">
+                    <i class="fa-solid fa-layer-group text-sm"></i>
+                </div>
+                <div>
+                    <span class="text-xs font-extrabold text-slate-700 uppercase tracking-wider block">Kat Geçiş Paneli</span>
+                    <span id="aktif-link-bilgi" class="text-[11px] text-slate-400 font-mono">?kat=zemin</span>
+                </div>
+            </div>
+            <div class="grid grid-cols-5 sm:flex gap-1.5" id="kat-butonlari">
+                <button onclick="katDegistir('zemin')" id="btn-zemin" class="py-2 px-3 text-xs font-bold rounded-xl transition">Zemin</button>
+                <button onclick="katDegistir('1')" id="btn-1" class="py-2 px-3 text-xs font-bold rounded-xl transition">1. Kat</button>
+                <button onclick="katDegistir('2')" id="btn-2" class="py-2 px-3 text-xs font-bold rounded-xl transition">2. Kat</button>
+                <button onclick="katDegistir('3')" id="btn-3" class="py-2 px-3 text-xs font-bold rounded-xl transition">3. Kat</button>
+                <button onclick="katDegistir('4')" id="btn-4" class="py-2 px-3 text-xs font-bold rounded-xl transition">4. Kat</button>
+            </div>
+        </div>
+
+        <!-- TEFTİŞ & KAT ÖZET İSTATİSTİK BAR -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3.5">
+            <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-200/80 flex items-center space-x-3">
+                <div class="bg-slate-100 text-slate-700 w-10 h-10 rounded-xl flex items-center justify-center font-bold">
+                    <i class="fa-solid fa-door-closed text-base"></i>
+                </div>
+                <div>
+                    <p class="text-[11px] font-bold text-slate-400 uppercase">Toplam Birim</p>
+                    <p id="stat-toplam" class="text-base sm:text-lg font-extrabold text-slate-800">0 Sınıf</p>
+                </div>
+            </div>
+
+            <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-200/80 flex items-center space-x-3">
+                <div class="bg-emerald-50 text-emerald-600 w-10 h-10 rounded-xl flex items-center justify-center font-bold">
+                    <i class="fa-solid fa-circle-check text-base"></i>
+                </div>
+                <div>
+                    <p class="text-[11px] font-bold text-slate-400 uppercase">Sorunsuz</p>
+                    <p id="stat-sorunsuz" class="text-base sm:text-lg font-extrabold text-emerald-600">0 Aktif</p>
+                </div>
+            </div>
+
+            <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-200/80 flex items-center space-x-3">
+                <div class="bg-amber-50 text-amber-600 w-10 h-10 rounded-xl flex items-center justify-center font-bold">
+                    <i class="fa-solid fa-triangle-exclamation text-base"></i>
+                </div>
+                <div>
+                    <p class="text-[11px] font-bold text-slate-400 uppercase">Teknik Uyarı</p>
+                    <p id="stat-uyari" class="text-base sm:text-lg font-extrabold text-amber-600">0 Kayıt</p>
+                </div>
+            </div>
+
+            <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-200/80 flex items-center space-x-3">
+                <div class="bg-red-50 text-red-600 w-10 h-10 rounded-xl flex items-center justify-center font-bold">
+                    <i class="fa-solid fa-screwdriver-wrench text-base"></i>
+                </div>
+                <div>
+                    <p class="text-[11px] font-bold text-slate-400 uppercase">Arızalı</p>
+                    <p id="stat-arizali" class="text-base sm:text-lg font-extrabold text-red-600">0 Kayıt</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Nöbetçi Öğretmen ve Kat Genel Altyapı Durumu -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80 border-l-4 border-l-blue-600 flex items-center justify-between">
+                <div>
+                    <div class="flex items-center space-x-1.5">
+                        <span class="w-2 h-2 rounded-full bg-blue-600 animate-ping"></span>
+                        <p class="text-[11px] font-extrabold text-blue-600 uppercase tracking-wide">Günün Nöbetçi Öğretmeni</p>
+                    </div>
+                    <h2 id="nobetci-ad" class="text-base sm:text-lg font-extrabold text-slate-800 mt-1">Yükleniyor...</h2>
+                    <p id="nobetci-brans" class="text-xs text-slate-500 font-medium"></p>
+                </div>
+                <div class="bg-blue-50 text-blue-600 w-12 h-12 rounded-2xl flex items-center justify-center shadow-inner">
+                    <i class="fa-solid fa-user-tie text-xl"></i>
+                </div>
+            </div>
+
+            <div id="altyapi-kart" class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80 border-l-4 border-l-emerald-500 flex items-center justify-between">
+                <div>
+                    <p class="text-[11px] font-extrabold text-slate-400 uppercase tracking-wide">Kat Genel Altyapı & Koridor</p>
+                    <h2 id="altyapi-durum" class="text-base sm:text-lg font-extrabold text-emerald-600 mt-1">Sorunsuz Aktif</h2>
+                    <p id="altyapi-detay" class="text-xs text-slate-500 font-medium"></p>
+                </div>
+                <div id="altyapi-ikon-kutu" class="bg-emerald-50 text-emerald-600 w-12 h-12 rounded-2xl flex items-center justify-center shadow-inner">
+                    <i class="fa-solid fa-bolt text-xl"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- KAT YERLEŞİM PLANI VE KONUMLAR -->
+        <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80">
+            <div class="flex items-center justify-between mb-3">
+                <div>
+                    <h3 class="text-xs sm:text-sm font-extrabold text-slate-800 uppercase tracking-wide flex items-center">
+                        <i class="fa-solid fa-map-location-dot mr-2 text-blue-600"></i> Kat Yerleşim Planı ve Konumlar
+                    </h3>
+                    <p class="text-[11px] text-slate-400">Görsele dokunarak tam ekran yakınlaştırabilirsiniz.</p>
+                </div>
+                <span id="gorsel-dosya-adi" class="text-[11px] bg-blue-50 text-blue-600 px-2.5 py-1 rounded-lg font-mono font-bold border border-blue-100">
+                    zemin.jpg
+                </span>
+            </div>
+
+            <div onclick="gorselBuyut()" class="group relative w-full bg-slate-50 rounded-xl border-2 border-dashed border-slate-300 hover:border-blue-400 overflow-hidden flex flex-col items-center justify-center min-h-[220px] sm:min-h-[320px] cursor-zoom-in transition">
+                <img id="kat-plan-img" src="zemin.jpg" alt="Kat Yerleşim Planı Görseli" 
+                     class="w-full h-auto max-h-[460px] object-contain transition duration-300 group-hover:scale-[1.01]"
+                     onerror="gorselYedekDene(this)">
+
+                <div class="absolute bottom-3 right-3 bg-slate-900/75 text-white text-[11px] font-semibold px-3 py-1.5 rounded-full backdrop-blur-sm opacity-80 group-hover:opacity-100 transition flex items-center space-x-1.5">
+                    <i class="fa-solid fa-magnifying-glass-plus"></i>
+                    <span>Tam Ekran Büyüt</span>
+                </div>
+
+                <div id="img-yedek-uyari" class="hidden flex-col items-center justify-center p-6 text-center">
+                    <div class="bg-slate-200/80 text-slate-500 p-4 rounded-2xl mb-3">
+                        <i class="fa-regular fa-image text-3xl sm:text-4xl"></i>
+                    </div>
+                    <p class="text-sm font-extrabold text-slate-700">Kat Planı Görseli Bekleniyor</p>
+                    <p class="text-xs text-slate-500 mt-1 max-w-md">
+                        Bu katın plan fotoğrafını ana klasöre veya <strong class="text-slate-700 font-mono">img/</strong> klasörüne <strong id="beklenen-resim" class="text-blue-600 font-mono">zemin.jpg</strong> adıyla eklediğinde burada otomatik açılır.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SINIFLAR LİSTESİ -->
+        <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                <div>
+                    <h3 class="text-xs sm:text-sm font-extrabold text-slate-800 uppercase tracking-wide flex items-center">
+                        <i class="fa-solid fa-door-open mr-2 text-blue-600"></i> Kat Sınıfları ve Teknik Durumlar
+                    </h3>
+                    <p class="text-[11px] text-slate-400">Detaylı donanım, ortaokul ders programı ve öğrenci listesi için sınıfa dokunun.</p>
+                </div>
+
+                <div class="flex items-center space-x-2">
+                    <div class="relative flex-1 sm:w-52">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                        <input type="text" id="sinif-arama" oninput="siniflariFiltrele()" placeholder="Sınıf veya atölye ara..." 
+                               class="w-full pl-8 pr-3 py-1.5 bg-slate-100 border border-slate-200 rounded-xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition">
+                    </div>
+                    <span id="son-guncelleme" class="text-[11px] bg-slate-100 text-slate-600 px-2.5 py-1.5 rounded-xl font-semibold shrink-0"></span>
+                </div>
+            </div>
+
+            <div id="sinif-listesi" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+        </div>
+
+    </main>
+
+    <!-- SINIF DETAY PENCERESİ (MODAL) -->
+    <div id="sinif-modal" onclick="if(event.target === this) modalKapat()" class="fixed inset-0 bg-slate-900/75 cam-efekt z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full max-w-2xl rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden animate-modal">
+            
+            <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between shrink-0">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-blue-600 p-2.5 rounded-xl shadow">
+                        <i class="fa-solid fa-chalkboard-user text-base"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center space-x-2">
+                            <h3 id="modal-sinif-ad" class="text-base sm:text-lg font-extrabold">5-A Sınıfı</h3>
+                            <span id="modal-durum-rozet" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full"></span>
+                        </div>
+                        <p class="text-[11px] text-slate-400">Ortaokul Sınıf Donanım, Haftalık Program ve Öğrenci Listesi</p>
+                    </div>
+                </div>
+                <button onclick="modalKapat()" class="bg-slate-800 hover:bg-red-600 text-white w-9 h-9 rounded-full flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark text-base"></i>
+                </button>
+            </div>
+
+            <div class="bg-slate-100 p-2 grid grid-cols-3 gap-2 border-b border-slate-200 shrink-0 text-xs font-extrabold">
+                <button onclick="sekmeDegistir('donanim')" id="tab-btn-donanim" class="py-2.5 px-2 rounded-xl bg-blue-600 text-white shadow flex items-center justify-center space-x-1.5 transition">
+                    <i class="fa-solid fa-plug-circle-bolt"></i>
+                    <span>Tahta/Işık/Priz</span>
+                </button>
+                <button onclick="sekmeDegistir('program')" id="tab-btn-program" class="py-2.5 px-2 rounded-xl bg-white text-slate-600 hover:bg-slate-200 flex items-center justify-center space-x-1.5 transition">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span>Ders Programı</span>
+                </button>
+                <button onclick="sekmeDegistir('liste')" id="tab-btn-liste" class="py-2.5 px-2 rounded-xl bg-white text-slate-600 hover:bg-slate-200 flex items-center justify-center space-x-1.5 transition">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Sınıf Listesi</span>
+                </button>
+            </div>
+
+            <div class="p-4 sm:p-5 overflow-y-auto space-y-4 flex-1">
+                <div id="sekme-donanim" class="space-y-3.5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 flex items-center space-x-3.5">
+                            <div class="bg-blue-100 text-blue-600 w-11 h-11 rounded-xl flex items-center justify-center shrink-0"><i class="fa-solid fa-tv text-lg"></i></div>
+                            <div>
+                                <span class="text-[11px] font-bold text-slate-400 uppercase block">Akıllı Tahta Durumu</span>
+                                <span id="modal-tahta" class="text-sm font-extrabold text-slate-800"></span>
+                            </div>
+                        </div>
+
+                        <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 flex items-center space-x-3.5">
+                            <div class="bg-purple-100 text-purple-600 w-11 h-11 rounded-xl flex items-center justify-center shrink-0"><i class="fa-solid fa-hand-pointer text-lg"></i></div>
+                            <div>
+                                <span class="text-[11px] font-bold text-slate-400 uppercase block">Dokunmatik Panel</span>
+                                <span id="modal-dokunmatik" class="text-sm font-extrabold text-slate-800"></span>
+                            </div>
+                        </div>
+
+                        <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 flex items-center space-x-3.5">
+                            <div class="bg-amber-100 text-amber-600 w-11 h-11 rounded-xl flex items-center justify-center shrink-0"><i class="fa-solid fa-lightbulb text-lg"></i></div>
+                            <div>
+                                <span class="text-[11px] font-bold text-slate-400 uppercase block">Işıklar & Aydınlatma</span>
+                                <span id="modal-isiklar" class="text-sm font-extrabold text-slate-800"></span>
+                            </div>
+                        </div>
+
+                        <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 flex items-center space-x-3.5">
+                            <div class="bg-emerald-100 text-emerald-600 w-11 h-11 rounded-xl flex items-center justify-center shrink-0"><i class="fa-solid fa-plug text-lg"></i></div>
+                            <div>
+                                <span class="text-[11px] font-bold text-slate-400 uppercase block">Elektrik Prizleri</span>
+                                <span id="modal-prizler" class="text-sm font-extrabold text-slate-800"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-blue-50/80 border border-blue-200 p-4 rounded-2xl text-xs text-slate-700 leading-relaxed">
+                        <strong class="text-blue-800 font-extrabold block mb-1"><i class="fa-solid fa-circle-info mr-1"></i> İdare Teknik Açıklaması:</strong>
+                        <span id="modal-not"></span>
+                    </div>
+                </div>
+
+                <div id="sekme-program" class="hidden space-y-2.5">
+                    <div class="flex items-center justify-between text-xs text-slate-500 px-1">
+                        <span><i class="fa-solid fa-clock mr-1 text-blue-600"></i> Ortaokul Haftalık Ders Dağılımı</span>
+                        <span class="text-[11px] bg-blue-50 text-blue-600 px-2 py-0.5 rounded font-bold">Bugün Otomatik Vurgulanır</span>
+                    </div>
+                    <div class="overflow-x-auto rounded-2xl border border-slate-200 shadow-sm">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead>
+                                <tr class="bg-slate-800 text-white">
+                                    <th class="p-3 font-bold">Gün</th>
+                                    <th class="p-3 font-bold">1-2. Ders</th>
+                                    <th class="p-3 font-bold">3-4. Ders</th>
+                                    <th class="p-3 font-bold">5-6. Ders</th>
+                                    <th class="p-3 font-bold">7. Ders</th>
+                                </tr>
+                            </thead>
+                            <tbody id="modal-ders-tablo" class="divide-y divide-slate-200 bg-white"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="sekme-liste" class="hidden space-y-3">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <span class="text-xs text-slate-500 font-medium">Sınıf Mevcudu: <strong id="modal-mevcut" class="text-slate-800 font-extrabold"></strong> Öğrenci</span>
+                        <div class="relative sm:w-60">
+                            <i class="fa-solid fa-user-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                            <input type="text" id="ogrenci-arama" oninput="ogrenciFiltrele()" placeholder="Okul no veya isim ile ara..." 
+                                   class="w-full pl-8 pr-3 py-1.5 bg-slate-100 border border-slate-200 rounded-xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white">
+                        </div>
+                    </div>
+                    <div class="overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                                    <th class="p-2.5 w-14 font-bold">#</th>
+                                    <th class="p-2.5 w-24 font-bold">Okul No</th>
+                                    <th class="p-2.5 font-bold">Öğrenci Adı Soyadı</th>
+                                </tr>
+                            </thead>
+                            <tbody id="modal-ogrenci-tablo" class="divide-y divide-slate-100 bg-white"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-slate-50 px-5 py-3 border-t border-slate-200 flex justify-end shrink-0">
+                <button onclick="modalKapat()" class="w-full sm:w-auto bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold px-6 py-2.5 rounded-xl transition">
+                    Pencereyi Kapat
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- KAT PLANI GÖRSELİ TAM EKRAN BÜYÜTME -->
+    <div id="gorsel-modal" onclick="gorselModalKapat()" class="fixed inset-0 bg-slate-950/90 cam-efekt z-50 hidden items-center justify-center p-4">
+        <button onclick="gorselModalKapat()" class="absolute top-4 right-4 bg-white/10 hover:bg-red-600 text-white w-10 h-10 rounded-full flex items-center justify-center transition">
+            <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+        <img id="zoom-img" src="" alt="Tam Ekran Kat Planı" class="max-w-full max-h-[90vh] object-contain rounded-xl shadow-2xl">
+    </div>
+
+    <!-- CANLI QR KOD GÖSTERİCİ PENCERESİ -->
+    <div id="qr-modal" onclick="if(event.target === this) qrModalKapat()" class="fixed inset-0 bg-slate-900/75 cam-efekt z-50 hidden items-center justify-center p-4">
+        <div class="bg-white w-full max-w-sm rounded-3xl shadow-2xl p-6 text-center space-y-4 animate-modal">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div class="text-left">
+                    <h4 id="qr-modal-baslik" class="text-base font-extrabold text-slate-800">ZEMİN KAT QR KODU</h4>
+                    <p class="text-[11px] text-slate-400">Telefon kamerasıyla okutup test edebilirsiniz</p>
+                </div>
+                <button onclick="qrModalKapat()" class="bg-slate-100 hover:bg-red-100 hover:text-red-600 text-slate-600 w-8 h-8 rounded-full flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 inline-block">
+                <img id="qr-kod-img" src="" alt="Kat QR Kodu" class="w-48 h-48 mx-auto rounded-lg">
+            </div>
+            <p id="qr-kod-url" class="text-[11px] font-mono bg-slate-100 text-slate-600 p-2 rounded-xl break-all"></p>
+            <button onclick="qrModalKapat()" class="w-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold py-2.5 rounded-xl transition">
+                Tamam
+            </button>
+        </div>
+    </div>
+
+    <footer class="max-w-5xl mx-auto px-4 mt-8 text-center text-xs text-slate-400 space-y-1">
+        <p class="font-bold text-slate-500">KOBİT — Ortaokul Kat Bazlı Bilgi ve Takip Sistemi</p>
+        <p>Python Yönetim Uygulaması & Yerel Sunucu Canlı Bağlantısı</p>
+    </footer>
+
+    <script>
+        const ortaokulProgram = [
+            { gun: "Pazartesi", d1: "Türkçe", d2: "Matematik", d3: "Fen Bilimleri", d4: "Görsel Sanatlar" },
+            { gun: "Salı", d1: "Matematik", d2: "Sosyal Bilgiler", d3: "İngilizce", d4: "Bilişim Teknolojileri" },
+            { gun: "Çarşamba", d1: "Türkçe", d2: "Fen Bilimleri", d3: "Din Kültürü", d4: "Müzik" },
+            { gun: "Perşembe", d1: "Matematik", d2: "İngilizce", d3: "Teknoloji ve Tasarım", d4: "Rehberlik" },
+            { gun: "Cuma", d1: "Türkçe", d2: "Sosyal Bilgiler", d3: "Beden Eğitimi", d4: "Seçmeli Ders" }
+        ];
+
+        const ornekOgrenciler = [
+            { no: "104", ad: "Ali Emir Yılmaz" },
+            { no: "118", ad: "Zeynep Su Kaya" },
+            { no: "125", ad: "Kerem Can Demir" }
+        ];
+
+        let okulVerisi = {
+            "zemin": {
+                katAdi: "ZEMİN KAT (5. SINIFLAR)",
+                gorsel: "zemin.jpg",
+                sonGuncelleme: "Bekleniyor...",
+                nobetci: { ad: "Veri Bekleniyor...", brans: "Sunucu ve Python uygulamasını başlatın" },
+                altyapi: { sorunVarMi: false, baslik: "Sorunsuz Aktif", detay: "Zemin kat elektriği aktif." },
+                siniflar: [
+                    { ad: "5-A Sınıfı", genelDurum: "calisiyor", tahta: "Çalışıyor", dokunmatik: "Sorunsuz", isiklar: "Tüm Lambalar Sağlam", prizler: "Sorunsuz", not: "Varsayılan veri.", program: ortaokulProgram, ogrenciler: ornekOgrenciler }
+                ]
+            },
+            "1": { katAdi: "1. KAT (6. SINIFLAR)", gorsel: "kat1.jpg", sonGuncelleme: "-", nobetci: { ad: "-", brans: "-" }, altyapi: { sorunVarMi: false, baslik: "Sorunsuz Aktif", detay: "" }, siniflar: [] },
+            "2": { katAdi: "2. KAT (7. SINIFLAR)", gorsel: "kat2.jpg", sonGuncelleme: "-", nobetci: { ad: "-", brans: "-" }, altyapi: { sorunVarMi: false, baslik: "Sorunsuz Aktif", detay: "" }, siniflar: [] },
+            "3": { katAdi: "3. KAT (8. SINIFLAR)", gorsel: "kat3.jpg", sonGuncelleme: "-", nobetci: { ad: "-", brans: "-" }, altyapi: { sorunVarMi: false, baslik: "Sorunsuz Aktif", detay: "" }, siniflar: [] },
+            "4": { katAdi: "4. KAT (ATÖLYE & SALONLAR)", gorsel: "kat4.jpg", sonGuncelleme: "-", nobetci: { ad: "-", brans: "-" }, altyapi: { sorunVarMi: false, baslik: "Sorunsuz Aktif", detay: "" }, siniflar: [] }
+        };
+
+        function saatGuncelle() {
+            const simdi = new Date();
+            document.getElementById("tarih-bilgi").innerText = simdi.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+            document.getElementById("canli-saat").innerText = simdi.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+        }
+        saatGuncelle();
+        setInterval(saatGuncelle, 10000);
+
+        const gunler = ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"];
+        const bugunAdi = gunler[new Date().getDay()];
+
+        const urlParams = new URLSearchParams(window.location.search);
+        let aktifKatKodu = (urlParams.get('kat') || "zemin").toLowerCase();
+        if (aktifKatKodu === "0") aktifKatKodu = "zemin";
+        if (!okulVerisi[aktifKatKodu]) aktifKatKodu = "zemin";
+
+        let acikSinifIndex = null;
+        let sonVeriMetni = "";
+
+        function gorselYedekDene(imgEl) {
+            const veriGorsel = okulVerisi[aktifKatKodu].gorsel;
+            const safIsim = veriGorsel.replace(/^img\//, '').replace(/\.(jpg|jpeg|png)$/i, '');
+            const denemeListesi = [`img/${safIsim}.jpg`, `img/${safIsim}.png`, `${safIsim}.png`, `img/${safIsim}.jpeg`];
+
+            let denemeIndex = parseInt(imgEl.getAttribute("data-deneme") || "0");
+            if (denemeIndex < denemeListesi.length) {
+                imgEl.setAttribute("data-deneme", denemeIndex + 1);
+                imgEl.src = denemeListesi[denemeIndex];
+            } else {
+                imgEl.style.display = 'none';
+                document.getElementById('img-yedek-uyari').style.display = 'flex';
+            }
+        }
+
+        function katDegistir(katKodu, sessizGuncelleme = false) {
+            aktifKatKodu = katKodu;
+            const veri = okulVerisi[katKodu];
+            if (!veri) return;
+
+            if (!sessizGuncelleme) {
+                document.getElementById("sinif-arama").value = "";
+                const yeniUrl = window.location.pathname + "?kat=" + katKodu;
+                window.history.replaceState({}, "", yeniUrl);
+                document.getElementById("aktif-link-bilgi").innerText = "QR Kod Uzantısı: ?kat=" + katKodu;
+            }
+
+            ["zemin", "1", "2", "3", "4"].forEach(k => {
+                const btn = document.getElementById("btn-" + k);
+                if (k === katKodu) {
+                    btn.className = "py-2 px-3 text-xs font-extrabold rounded-xl bg-blue-600 text-white shadow-md transition";
+                } else {
+                    btn.className = "py-2 px-3 text-xs font-bold rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+                }
+            });
+
+            document.getElementById("kat-rozet").innerText = veri.katAdi;
+            document.getElementById("son-guncelleme").innerText = "Güncelleme: " + veri.sonGuncelleme;
+
+            const siniflar = veri.siniflar || [];
+            const toplam = siniflar.length;
+            const sorunsuz = siniflar.filter(s => s.genelDurum === "calisiyor").length;
+            const uyari = siniflar.filter(s => s.genelDurum === "uyari").length;
+            const arizali = siniflar.filter(s => s.genelDurum === "arizali").length;
+
+            document.getElementById("stat-toplam").innerText = toplam + " Birim";
+            document.getElementById("stat-sorunsuz").innerText = sorunsuz + " Aktif";
+            document.getElementById("stat-uyari").innerText = uyari + " Uyarı";
+            document.getElementById("stat-arizali").innerText = arizali + " Arıza";
+
+            document.getElementById("nobetci-ad").innerText = veri.nobetci.ad;
+            document.getElementById("nobetci-brans").innerText = veri.nobetci.brans;
+
+            const altyapiKart = document.getElementById("altyapi-kart");
+            const altyapiDurum = document.getElementById("altyapi-durum");
+            const altyapiDetay = document.getElementById("altyapi-detay");
+            const altyapiIkonKutu = document.getElementById("altyapi-ikon-kutu");
+
+            if (veri.altyapi && veri.altyapi.sorunVarMi) {
+                altyapiKart.className = "bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80 border-l-4 border-l-red-500 flex items-center justify-between";
+                altyapiDurum.className = "text-base sm:text-lg font-extrabold text-red-600 mt-1";
+                altyapiIkonKutu.className = "bg-red-50 text-red-600 w-12 h-12 rounded-2xl flex items-center justify-center shadow-inner";
+            } else {
+                altyapiKart.className = "bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80 border-l-4 border-l-emerald-500 flex items-center justify-between";
+                altyapiDurum.className = "text-base sm:text-lg font-extrabold text-emerald-600 mt-1";
+                altyapiIkonKutu.className = "bg-emerald-50 text-emerald-600 w-12 h-12 rounded-2xl flex items-center justify-center shadow-inner";
+            }
+            altyapiDurum.innerText = (veri.altyapi && veri.altyapi.baslik) || "Sorunsuz Aktif";
+            altyapiDetay.innerText = (veri.altyapi && veri.altyapi.detay) || "";
+
+            if (!sessizGuncelleme) {
+                const imgElement = document.getElementById("kat-plan-img");
+                const yedekUyari = document.getElementById("img-yedek-uyari");
+                document.getElementById("gorsel-dosya-adi").innerText = veri.gorsel;
+                document.getElementById("beklenen-resim").innerText = veri.gorsel;
+                yedekUyari.style.display = "none";
+                imgElement.style.display = "block";
+                imgElement.setAttribute("data-deneme", "0");
+                imgElement.src = veri.gorsel;
+            }
+
+            siniflariFiltrele();
+
+            // Eğer bir sınıf detay penceresi açıksa içini de canlı güncelle
+            if (sessizGuncelleme && acikSinifIndex !== null && siniflar[acikSinifIndex]) {
+                sinifModalVerisiniDoldur(siniflar[acikSinifIndex], true);
+            }
+        }
+
+        function siniflariCiz(sinifDizisi) {
+            const sinifListesi = document.getElementById("sinif-listesi");
+            sinifListesi.innerHTML = "";
+
+            if (sinifDizisi.length === 0) {
+                sinifListesi.innerHTML = `<div class="col-span-full text-center py-8 text-slate-400 text-xs font-semibold">Bu katta kayıtlı sınıf veya atölye bulunamadı.</div>`;
+                return;
+            }
+
+            sinifDizisi.forEach((sinif) => {
+                const asilIndex = okulVerisi[aktifKatKodu].siniflar.indexOf(sinif);
+                let rozetRenk = "bg-emerald-100 text-emerald-700";
+                let kenarRenk = "border-slate-200 hover:border-blue-500";
+                let rozetMetin = "Sorunsuz";
+                let ikon = "fa-circle-check";
+
+                if (sinif.genelDurum === "arizali") {
+                    rozetRenk = "bg-red-100 text-red-700";
+                    kenarRenk = "border-red-300 hover:border-red-500";
+                    rozetMetin = "Arızalı";
+                    ikon = "fa-circle-xmark";
+                } else if (sinif.genelDurum === "uyari") {
+                    rozetRenk = "bg-amber-100 text-amber-700";
+                    kenarRenk = "border-amber-300 hover:border-amber-500";
+                    rozetMetin = "Uyarı Var";
+                    ikon = "fa-triangle-exclamation";
+                }
+
+                const ogrSayisi = (sinif.ogrenciler || []).length;
+                sinifListesi.innerHTML += `
+                    <div onclick="sinifDetayAc(${asilIndex})" class="cursor-pointer p-4 rounded-2xl border-2 ${kenarRenk} bg-slate-50/60 hover:bg-white hover:shadow-lg transition duration-200 flex flex-col justify-between space-y-3 active:scale-[0.98]">
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-extrabold text-slate-800 text-base">${sinif.ad}</h4>
+                            <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${rozetRenk}">
+                                <i class="fa-solid ${ikon} mr-1"></i>${rozetMetin}
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-1.5 text-[11px] text-slate-600 bg-white p-2.5 rounded-xl border border-slate-100 font-medium">
+                            <div class="truncate" title="Akıllı Tahta: ${sinif.tahta}"><i class="fa-solid fa-tv text-blue-600 mr-1"></i>${sinif.tahta}</div>
+                            <div class="truncate" title="Işıklar: ${sinif.isiklar}"><i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i>${sinif.isiklar}</div>
+                            <div class="truncate" title="Prizler: ${sinif.prizler}"><i class="fa-solid fa-plug text-emerald-600 mr-1"></i>${sinif.prizler}</div>
+                        </div>
+
+                        <div class="flex items-center justify-between text-[11px] font-extrabold text-blue-600 pt-0.5">
+                            <span>Donanım, Program & Liste (${ogrSayisi} Öğr.)</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function siniflariFiltrele() {
+            const aranan = document.getElementById("sinif-arama").value.toLowerCase();
+            const tumSiniflar = okulVerisi[aktifKatKodu].siniflar || [];
+            const filtrelenen = tumSiniflar.filter(s =>
+                s.ad.toLowerCase().includes(aranan) ||
+                (s.not || "").toLowerCase().includes(aranan)
+            );
+            siniflariCiz(filtrelenen);
+        }
+
+        function sinifDetayAc(sinifIndex) {
+            acikSinifIndex = sinifIndex;
+            const sinif = okulVerisi[aktifKatKodu].siniflar[sinifIndex];
+            sinifModalVerisiniDoldur(sinif, false);
+            sekmeDegistir('donanim');
+            const modal = document.getElementById("sinif-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function sinifModalVerisiniDoldur(sinif, sessiz = false) {
+            document.getElementById("modal-sinif-ad").innerText = sinif.ad;
+            document.getElementById("modal-tahta").innerText = sinif.tahta;
+            document.getElementById("modal-dokunmatik").innerText = sinif.dokunmatik;
+            document.getElementById("modal-isiklar").innerText = sinif.isiklar;
+            document.getElementById("modal-prizler").innerText = sinif.prizler;
+            document.getElementById("modal-not").innerText = sinif.not || "Not girilmemiş.";
+
+            const modalRozet = document.getElementById("modal-durum-rozet");
+            if (sinif.genelDurum === "arizali") {
+                modalRozet.className = "text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-red-500/20 text-red-300 border border-red-400/30";
+                modalRozet.innerText = "Arızalı";
+            } else if (sinif.genelDurum === "uyari") {
+                modalRozet.className = "text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30";
+                modalRozet.innerText = "Teknik Uyarı";
+            } else {
+                modalRozet.className = "text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30";
+                modalRozet.innerText = "Sorunsuz";
+            }
+
+            const program = sinif.program || ortaokulProgram;
+            const dersTablo = document.getElementById("modal-ders-tablo");
+            dersTablo.innerHTML = program.map(p => {
+                const bugunMu = (p.gun === bugunAdi);
+                const satirStil = bugunMu ? "bg-blue-50/90 font-semibold" : "hover:bg-slate-50";
+                const gunEtiket = bugunMu
+                    ? `<span class="text-blue-700 font-extrabold">${p.gun} (Bugün)</span>`
+                    : `<span class="font-bold text-slate-800">${p.gun}</span>`;
+                return `
+                    <tr class="${satirStil}">
+                        <td class="p-3 bg-slate-50/60">${gunEtiket}</td>
+                        <td class="p-3 text-slate-600">${p.d1}</td>
+                        <td class="p-3 text-slate-600">${p.d2}</td>
+                        <td class="p-3 text-slate-600">${p.d3}</td>
+                        <td class="p-3 text-slate-600">${p.d4}</td>
+                    </tr>
+                `;
+            }).join("");
+
+            const ogrenciler = sinif.ogrenciler || [];
+            if (!sessiz) document.getElementById("ogrenci-arama").value = "";
+            document.getElementById("modal-mevcut").innerText = ogrenciler.length;
+            ogrenciFiltrele();
+        }
+
+        function ogrenciTablosunuCiz(ogrenciListesi) {
+            const ogrenciTablo = document.getElementById("modal-ogrenci-tablo");
+            if (ogrenciListesi.length === 0) {
+                ogrenciTablo.innerHTML = `<tr><td colspan="3" class="p-4 text-center text-slate-400">Öğrenci bulunamadı.</td></tr>`;
+                return;
+            }
+            ogrenciTablo.innerHTML = ogrenciListesi.map((o, i) => `
+                <tr class="hover:bg-slate-50">
+                    <td class="p-2.5 text-slate-400 font-semibold">${i + 1}</td>
+                    <td class="p-2.5 font-mono font-extrabold text-blue-600">${o.no}</td>
+                    <td class="p-2.5 font-bold text-slate-700">${o.ad}</td>
+                </tr>
+            `).join("");
+        }
+
+        function ogrenciFiltrele() {
+            if (acikSinifIndex === null) return;
+            const sinif = okulVerisi[aktifKatKodu].siniflar[acikSinifIndex];
+            if (!sinif) return;
+            const aranan = document.getElementById("ogrenci-arama").value.toLowerCase();
+            const filtrelenen = (sinif.ogrenciler || []).filter(o =>
+                o.no.toLowerCase().includes(aranan) ||
+                o.ad.toLowerCase().includes(aranan)
+            );
+            ogrenciTablosunuCiz(filtrelenen);
+        }
+
+        function sekmeDegistir(sekmeAdi) {
+            ["donanim", "program", "liste"].forEach(s => {
+                const icerik = document.getElementById("sekme-" + s);
+                const buton = document.getElementById("tab-btn-" + s);
+                if (s === sekmeAdi) {
+                    icerik.classList.remove("hidden");
+                    buton.className = "py-2.5 px-2 rounded-xl bg-blue-600 text-white shadow flex items-center justify-center space-x-1.5 transition";
+                } else {
+                    icerik.classList.add("hidden");
+                    buton.className = "py-2.5 px-2 rounded-xl bg-white text-slate-600 hover:bg-slate-200 flex items-center justify-center space-x-1.5 transition";
+                }
+            });
+        }
+
+        function modalKapat() {
+            acikSinifIndex = null;
+            const modal = document.getElementById("sinif-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function gorselBuyut() {
+            const img = document.getElementById("kat-plan-img");
+            if (img.style.display === "none") return;
+            document.getElementById("zoom-img").src = img.src;
+            const modal = document.getElementById("gorsel-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function gorselModalKapat() {
+            const modal = document.getElementById("gorsel-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function qrModalAc() {
+            const tamUrl = window.location.href;
+            const veri = okulVerisi[aktifKatKodu];
+            document.getElementById("qr-modal-baslik").innerText = veri.katAdi + " QR KODU";
+            document.getElementById("qr-kod-url").innerText = tamUrl;
+            document.getElementById("qr-kod-img").src = "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=" + encodeURIComponent(tamUrl);
+            const modal = document.getElementById("qr-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function qrModalKapat() {
+            const modal = document.getElementById("qr-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        // Sunucudan data.json dosyasını çeker ve değişiklik varsa sayfayı anlık günceller
+        async function verileriCanliKontrolEt(ilkAcilis = false) {
+            try {
+                const yanit = await fetch('data.json?t=' + Date.now(), { cache: 'no-store' });
+                if (yanit.ok) {
+                    const hamMetin = await yanit.text();
+                    if (hamMetin !== sonVeriMetni) {
+                        sonVeriMetni = hamMetin;
+                        const hariciVeri = JSON.parse(hamMetin);
+
+                        if (hariciVeri._okulBilgi) {
+                            document.getElementById("ust-okul-adi").innerText = "KOBİT • " + hariciVeri._okulBilgi.okulAdi;
+                            document.getElementById("ust-alt-baslik").innerText = hariciVeri._okulBilgi.altBaslik;
+                            delete hariciVeri._okulBilgi;
+                        }
+
+                        okulVerisi = hariciVeri;
+                        katDegistir(aktifKatKodu, !ilkAcilis);
+                        return;
+                    }
+                }
+            } catch (hata) {
+                // Sunucu henüz açık değilse varsayılan veriyle devam eder
+            }
+            if (ilkAcilis) {
+                katDegistir(aktifKatKodu, false);
+            }
+        }
+
+        // İlk açılışta veriyi çek ve her 3 saniyede bir güncellemeleri denetle
+        verileriCanliKontrolEt(true);
+        setInterval(() => verileriCanliKontrolEt(false), 3000);
+    </script>
+</body>
+</html>

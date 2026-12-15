@@ -1,0 +1,1256 @@
+{
+  "okul_adi": "KOBİT Ortaokulu",
+  "alt_baslik": "Kat Bazlı Okul Bilgi ve Takip Sistemi",
+  "son_guncelleme": "13.12.2026 21:01:53",
+  "logolar": {
+    "sol_logo": "",
+    "sag_logo": ""
+  },
+  "sifreler": {
+    "mudur": "1234",
+    "yardimci": "1234"
+  },
+  "ogretmenler": [
+    {
+      "ad": "Güngör Işık",
+      "brans": "Beden Eğitimi ve Spor Öğretmeni"
+    },
+    {
+      "ad": "Ahmet Yılmaz",
+      "brans": "Beden Eğitimi ve Spor Öğretmeni"
+    },
+    {
+      "ad": "Ayşe Kaya",
+      "brans": "Matematik Öğretmeni"
+    },
+    {
+      "ad": "Mehmet Demir",
+      "brans": "Fen Bilimleri Öğretmeni"
+    },
+    {
+      "ad": "Zeynep Çelik",
+      "brans": "Türkçe Öğretmeni"
+    },
+    {
+      "ad": "Burak Özkan",
+      "brans": "Sosyal Bilgiler Öğretmeni"
+    },
+    {
+      "ad": "Elif Arslan",
+      "brans": "İngilizce Öğretmeni"
+    },
+    {
+      "ad": "Mustafa Aydın",
+      "brans": "Bilişim Teknolojileri Öğretmeni"
+    },
+    {
+      "ad": "Fatma Şahin",
+      "brans": "Din Kültürü ve Ahlak Bilgisi Öğretmeni"
+    },
+    {
+      "ad": "Emre Yıldız",
+      "brans": "Teknoloji ve Tasarım Öğretmeni"
+    }
+  ],
+  "nobet_programi": {
+    "Pazartesi": {
+      "zemin": {
+        "ad": "Güngör Işık",
+        "brans": "Beden Eğitimi ve Spor Öğretmeni"
+      },
+      "1": {
+        "ad": "Ayşe Kaya",
+        "brans": "Matematik Öğretmeni"
+      },
+      "2": {
+        "ad": "Mehmet Demir",
+        "brans": "Fen Bilimleri Öğretmeni"
+      },
+      "3": {
+        "ad": "Zeynep Çelik",
+        "brans": "Türkçe Öğretmeni"
+      },
+      "4": {
+        "ad": "Burak Özkan",
+        "brans": "Sosyal Bilgiler Öğretmeni"
+      }
+    },
+    "Salı": {
+      "zemin": {
+        "ad": "Ahmet Yılmaz",
+        "brans": "Beden Eğitimi ve Spor Öğretmeni"
+      },
+      "1": {
+        "ad": "Elif Arslan",
+        "brans": "İngilizce Öğretmeni"
+      },
+      "2": {
+        "ad": "Mustafa Aydın",
+        "brans": "Bilişim Teknolojileri Öğretmeni"
+      },
+      "3": {
+        "ad": "Fatma Şahin",
+        "brans": "Din Kültürü ve Ahlak Bilgisi Öğretmeni"
+      },
+      "4": {
+        "ad": "Emre Yıldız",
+        "brans": "Teknoloji ve Tasarım Öğretmeni"
+      }
+    },
+    "Çarşamba": {
+      "zemin": {
+        "ad": "Ayşe Kaya",
+        "brans": "Matematik Öğretmeni"
+      },
+      "1": {
+        "ad": "Güngör Işık",
+        "brans": "Beden Eğitimi ve Spor Öğretmeni"
+      },
+      "2": {
+        "ad": "Zeynep Çelik",
+        "brans": "Türkçe Öğretmeni"
+      },
+      "3": {
+        "ad": "Mehmet Demir",
+        "brans": "Fen Bilimleri Öğretmeni"
+      },
+      "4": {
+        "ad": "Elif Arslan",
+        "brans": "İngilizce Öğretmeni"
+      }
+    },
+    "Perşembe": {
+      "zemin": {
+        "ad": "Burak Özkan",
+        "brans": "Sosyal Bilgiler Öğretmeni"
+      },
+      "1": {
+        "ad": "Mustafa Aydın",
+        "brans": "Bilişim Teknolojileri Öğretmeni"
+      },
+      "2": {
+        "ad": "Güngör Işık",
+        "brans": "Beden Eğitimi ve Spor Öğretmeni"
+      },
+      "3": {
+        "ad": "Emre Yıldız",
+        "brans": "Teknoloji ve Tasarım Öğretmeni"
+      },
+      "4": {
+        "ad": "Fatma Şahin",
+        "brans": "Din Kültürü ve Ahlak Bilgisi Öğretmeni"
+      }
+    },
+    "Cuma": {
+      "zemin": {
+        "ad": "Zeynep Çelik",
+        "brans": "Türkçe Öğretmeni"
+      },
+      "1": {
+        "ad": "Ahmet Yılmaz",
+        "brans": "Beden Eğitimi ve Spor Öğretmeni"
+      },
+      "2": {
+        "ad": "Ayşe Kaya",
+        "brans": "Matematik Öğretmeni"
+      },
+      "3": {
+        "ad": "Güngör Işık",
+        "brans": "Beden Eğitimi ve Spor Öğretmeni"
+      },
+      "4": {
+        "ad": "Mehmet Demir",
+        "brans": "Fen Bilimleri Öğretmeni"
+      }
+    }
+  },
+  "islem_gecmisi": [
+    {
+      "zaman": "13.12.2026 21:01:03",
+      "kullanici": "Okul Müdürü",
+      "islem": "Okul Müdürü oturumu açıldı."
+    },
+    {
+      "zaman": "13.12.2026 21:00",
+      "kullanici": "Sistem",
+      "islem": "kobit_data.json veritabanı oluşturuldu."
+    }
+  ],
+  "katlar": {
+    "zemin": {
+      "katAdi": "ZEMİN KAT (5. SINIFLAR)",
+      "gorsel": "zemin.jpg",
+      "altyapi": {
+        "sorunVarMi": false,
+        "baslik": "Sorunsuz Aktif",
+        "detay": "Ana giriş, kantin ve zemin kat elektrik panosu aktif."
+      },
+      "siniflar": [
+        {
+          "ad": "5-A Sınıfı",
+          "genelDurum": "calisiyor",
+          "tahta": "Çalışıyor",
+          "dokunmatik": "Sorunsuz",
+          "isiklar": "Tüm Lambalar Sağlam",
+          "prizler": "3 Priz Aktif",
+          "not": "Sınıf içi tüm donanımlar sorunsuz çalışmaktadır.",
+          "program": [
+            {
+              "gun": "Pazartesi",
+              "d1": "Türkçe",
+              "d2": "Matematik",
+              "d3": "Fen Bilimleri",
+              "d4": "Görsel Sanatlar"
+            },
+            {
+              "gun": "Salı",
+              "d1": "Matematik",
+              "d2": "Sosyal Bilgiler",
+              "d3": "İngilizce",
+              "d4": "Bilişim Teknolojileri"
+            },
+            {
+              "gun": "Çarşamba",
+              "d1": "Türkçe",
+              "d2": "Fen Bilimleri",
+              "d3": "Din Kültürü",
+              "d4": "Müzik"
+            },
+            {
+              "gun": "Perşembe",
+              "d1": "Matematik",
+              "d2": "İngilizce",
+              "d3": "Teknoloji ve Tasarım",
+              "d4": "Rehberlik"
+            },
+            {
+              "gun": "Cuma",
+              "d1": "Türkçe",
+              "d2": "Sosyal Bilgiler",
+              "d3": "Beden Eğitimi",
+              "d4": "Seçmeli Ders"
+            }
+          ],
+          "ogrenciler": [
+            {
+              "no": "104",
+              "ad": "Ali Emir Yılmaz"
+            },
+            {
+              "no": "118",
+              "ad": "Zeynep Su Kaya"
+            },
+            {
+              "no": "125",
+              "ad": "Kerem Can Demir"
+            },
+            {
+              "no": "139",
+              "ad": "Elif Naz Çelik"
+            },
+            {
+              "no": "142",
+              "ad": "Mert Arda Şahin"
+            }
+          ]
+        },
+        {
+          "ad": "5-B Sınıfı",
+          "genelDurum": "uyari",
+          "tahta": "Çalışıyor",
+          "dokunmatik": "Kalibrasyon Kayık",
+          "isiklar": "1 Floresan Arızalı",
+          "prizler": "Sorunsuz",
+          "not": "Pencere tarafındaki 1 lamba yanmıyor.",
+          "program": [
+            {
+              "gun": "Pazartesi",
+              "d1": "Türkçe",
+              "d2": "Matematik",
+              "d3": "Fen Bilimleri",
+              "d4": "Görsel Sanatlar"
+            },
+            {
+              "gun": "Salı",
+              "d1": "Matematik",
+              "d2": "Sosyal Bilgiler",
+              "d3": "İngilizce",
+              "d4": "Bilişim Teknolojileri"
+            },
+            {
+              "gun": "Çarşamba",
+              "d1": "Türkçe",
+              "d2": "Fen Bilimleri",
+              "d3": "Din Kültürü",
+              "d4": "Müzik"
+            },
+            {
+              "gun": "Perşembe",
+              "d1": "Matematik",
+              "d2": "İngilizce",
+              "d3": "Teknoloji ve Tasarım",
+              "d4": "Rehberlik"
+            },
+            {
+              "gun": "Cuma",
+              "d1": "Türkçe",
+              "d2": "Sosyal Bilgiler",
+              "d3": "Beden Eğitimi",
+              "d4": "Seçmeli Ders"
+            }
+          ],
+          "ogrenciler": [
+            {
+              "no": "104",
+              "ad": "Ali Emir Yılmaz"
+            },
+            {
+              "no": "118",
+              "ad": "Zeynep Su Kaya"
+            },
+            {
+              "no": "125",
+              "ad": "Kerem Can Demir"
+            },
+            {
+              "no": "139",
+              "ad": "Elif Naz Çelik"
+            },
+            {
+              "no": "142",
+              "ad": "Mert Arda Şahin"
+            }
+          ]
+        },
+        {
+          "ad": "5-C Sınıfı",
+          "genelDurum": "calisiyor",
+          "tahta": "Çalışıyor",
+          "dokunmatik": "Sorunsuz",
+          "isiklar": "Tüm Lambalar Sağlam",
+          "prizler": "Sorunsuz",
+          "not": "Sınıf içi tüm donanımlar sorunsuz çalışmaktadır.",
+          "program": [
+            {
+              "gun": "Pazartesi",
+              "d1": "Türkçe",
+              "d2": "Matematik",
+              "d3": "Fen Bilimleri",
+              "d4": "Görsel Sanatlar"
+            },
+            {
+              "gun": "Salı",
+              "d1": "Matematik",
+              "d2": "Sosyal Bilgiler",
+              "d3": "İngilizce",
+              "d4": "Bilişim Teknolojileri"
+            },
+            {
+              "gun": "Çarşamba",
+              "d1": "Türkçe",
+              "d2": "Fen Bilimleri",
+              "d3": "Din Kültürü",
+              "d4": "Müzik"
+            },
+            {
+              "gun": "Perşembe",
+              "d1": "Matematik",
+              "d2": "İngilizce",
+              "d3": "Teknoloji ve Tasarım",
+              "d4": "Rehberlik"
+            },
+            {
+              "gun": "Cuma",
+              "d1": "Türkçe",
+              "d2": "Sosyal Bilgiler",
+              "d3": "Beden Eğitimi",
+              "d4": "Seçmeli Ders"
+            }
+          ],
+          "ogrenciler": [
+            {
+              "no": "104",
+              "ad": "Ali Emir Yılmaz"
+            },
+            {
+              "no": "118",
+              "ad": "Zeynep Su Kaya"
+            },
+            {
+              "no": "125",
+              "ad": "Kerem Can Demir"
+            },
+            {
+              "no": "139",
+              "ad": "Elif Naz Çelik"
+            },
+            {
+              "no": "142",
+              "ad": "Mert Arda Şahin"
+            }
+          ]
+        }
+      ]
+    },
+    "1": {
+      "katAdi": "1. KAT (6. SINIFLAR)",
+      "gorsel": "kat1.jpg",
+      "altyapi": {
+        "sorunVarMi": false,
+        "baslik": "Sorunsuz Aktif",
+        "detay": "1. kat aydınlatma ve Fatih ağı sorunsuz."
+      },
+      "siniflar": [
+        {
+          "ad": "6-A Sınıfı",
+          "genelDurum": "calisiyor",
+          "tahta": "Çalışıyor",
+          "dokunmatik": "Sorunsuz",
+          "isiklar": "Tüm Lambalar Sağlam",
+          "prizler": "Sorunsuz",
+          "not": "Sınıf içi tüm donanımlar sorunsuz çalışmaktadır.",
+          "program": [
+            {
+              "gun": "Pazartesi",
+              "d1": "Türkçe",
+              "d2": "Matematik",
+              "d3": "Fen Bilimleri",
+              "d4": "Görsel Sanatlar"
+            },
+            {
+              "gun": "Salı",
+              "d1": "Matematik",
+              "d2": "Sosyal Bilgiler",
+              "d3": "İngilizce",
+              "d4": "Bilişim Teknolojileri"
+            },
+            {
+              "gun": "Çarşamba",
+              "d1": "Türkçe",
+              "d2": "Fen Bilimleri",
+              "d3": "Din Kültürü",
+              "d4": "Müzik"
+            },
+            {
+              "gun": "Perşembe",
+              "d1": "Matematik",
+              "d2": "İngilizce",
+              "d3": "Teknoloji ve Tasarım",
+              "d4": "Rehberlik"
+            },
+            {
+              "gun": "Cuma",
+              "d1": "Türkçe",
+              "d2": "Sosyal Bilgiler",
+              "d3": "Beden Eğitimi",
+              "d4": "Seçmeli Ders"
+            }
+          ],
+          "ogrenciler": [
+            {
+              "no": "104",
+              "ad": "Ali Emir Yılmaz"
+            },
+            {
+              "no": "118",
+              "ad": "Zeynep Su Kaya"
+            },
+            {
+              "no": "125",
+              "ad": "Kerem Can Demir"
+            },
+            {
+              "no": "139",
+              "ad": "Elif Naz Çelik"
+            },
+            {
+              "no": "142",
+              "ad": "Mert Arda Şahin"
+            }
+          ]
+        },
+        {
+          "ad": "6-B Sınıfı",
+          "genelDurum": "arizali",
+          "tahta": "Açılmıyor (Arızalı)",
+          "dokunmatik": "Devre Dışı",
+          "isiklar": "Tüm Lambalar Sağlam",
+          "prizler": "Tahta Prizi Gevşek",
+          "not": "Akıllı tahta güç almıyor.",
+          "program": [
+            {
+              "gun": "Pazartesi",
+              "d1": "Türkçe",
+              "d2": "Matematik",
+              "d3": "Fen Bilimleri",
+              "d4": "Görsel Sanatlar"
+            },
+            {
+              "gun": "Salı",
+              "d1": "Matematik",
+              "d2": "Sosyal Bilgiler",
+              "d3": "İngilizce",
+              "d4": "Bilişim Teknolojileri"
+            },
+            {
+              "gun": "Çarşamba",
+              "d1": "Türkçe",
+              "d2": "Fen Bilimleri",
+              "d3": "Din Kültürü",
+              "d4": "Müzik"
+            },
+            {
+              "gun": "Perşembe",
+              "d1": "Matematik",
+              "d2": "İngilizce",
+              "d3": "Teknoloji ve Tasarım",
+              "d4": "Rehberlik"
+            },
+            {
+              "gun": "Cuma",
+              "d1": "Türkçe",
+              "d2": "Sosyal Bilgiler",
+              "d3": "Beden Eğitimi",
+              "d4": "Seçmeli Ders"
+            }
+          ],
+          "ogrenciler": [
+            {
+              "no": "104",
+              "ad": "Ali Emir Yılmaz"
+            },
+            {
+              "no": "118",
+              "ad": "Zeynep Su Kaya"
+            },
+            {
+              "no": "125",
+              "ad": "Kerem Can Demir"
+            },
+            {
+              "no": "139",
+              "ad": "Elif Naz Çelik"
+            },
+            {
+              "no": "142",
+              "ad": "Mert Arda Şahin"
+            }
+          ]
+        },
+        {
+          "ad": "6-C Sınıfı",
+          "genelDurum": "uyari",
+          "tahta": "Çalışıyor",
+          "dokunmatik": "Hassasiyet Sorunu",
+          "isiklar": "Sorunsuz",
+          "prizler": "Arka Priz Çalışmıyor",
+          "not": "Arka prizde enerji yok.",
+          "program": [
+            {
+              "gun": "Pazartesi",
+              "d1": "Türkçe",
+              "d2": "Matematik",
+              "d3": "Fen Bilimleri",
+              "d4": "Görsel Sanatlar"
+            },
+            {
+              "gun": "Salı",
+              "d1": "Matematik",
+              "d2": "Sosyal Bilgiler",
+              "d3": "İngilizce",
+              "d4": "Bilişim Teknolojileri"
+            },
+            {
+              "gun": "Çarşamba",
+              "d1": "Türkçe",
+              "d2": "Fen Bilimleri",
+              "d3": "Din Kültürü",
+              "d4": "Müzik"
+            },
+            {
+              "gun": "Perşembe",
+              "d1": "Matematik",
+              "d2": "İngilizce",
+              "d3": "Teknoloji ve Tasarım",
+              "d4": "Rehberlik"
+            },
+            {
+              "gun": "Cuma",
+              "d1": "Türkçe",
+              "d2": "Sosyal Bilgiler",
+              "d3": "Beden Eğitimi",
+              "d4": "Seçmeli Ders"
+            }
+          ],
+          "ogrenciler": [
+            {
+              "no": "104",
+              "ad": "Ali Emir Yılmaz"
+            },
+            {
+              "no": "118",
+              "ad": "Zeynep Su Kaya"
+            },
+            {
+              "no": "125",
+              "ad": "Kerem Can Demir"
+            },
+            {
+              "no": "139",
+              "ad": "Elif Naz Çelik"
+            },
+            {
+              "no": "142",
+              "ad": "Mert Arda Şahin"
+            }
+          ]
+        }
+      ]
+    },
+    "2": {
+      "katAdi": "2. KAT (7. SINIFLAR)",
+      "gorsel": "kat2.jpg",
+      "altyapi": {
+        "sorunVarMi": true,
+        "baslik": "Elektrik Arızası Kaydı",
+        "detay": "Doğu koridoru priz hattı sigortası kontrol ediliyor."
+      },
+      "siniflar": [
+        {
+          "ad": "7-A Sınıfı",
+          "genelDurum": "calisiyor",
+          "tahta": "Çalışıyor",
+          "dokunmatik": "Sorunsuz",
+          "isiklar": "Sorunsuz",
+          "prizler": "Sorunsuz",
+          "not": "Sınıf içi tüm donanımlar sorunsuz çalışmaktadır.",
+          "program": [
+            {
+              "gun": "Pazartesi",
+              "d1": "Türkçe",
+              "d2": "Matematik",
+              "d3": "Fen Bilimleri",
+              "d4": "Görsel Sanatlar"
+            },
+            {
+              "gun": "Salı",
+              "d1": "Matematik",
+              "d2": "Sosyal Bilgiler",
+              "d3": "İngilizce",
+              "d4": "Bilişim Teknolojileri"
+            },
+            {
+              "gun": "Çarşamba",
+              "d1": "Türkçe",
+              "d2": "Fen Bilimleri",
+              "d3": "Din Kültürü",
+              "d4": "Müzik"
+            },
+            {
+              "gun": "Perşembe",
+              "d1": "Matematik",
+              "d2": "İngilizce",
+              "d3": "Teknoloji ve Tasarım",
+              "d4": "Rehberlik"
+            },
+            {
+              "gun": "Cuma",
+              "d1": "Türkçe",
+              "d2": "Sosyal Bilgiler",
+              "d3": "Beden Eğitimi",
+              "d4": "Seçmeli Ders"
+            }
+          ],
+          "ogrenciler": [
+            {
+              "no": "104",
+              "ad": "Ali Emir Yılmaz"
+            },
+            {
+              "no": "118",
+              "ad": "Zeynep Su Kaya"
+            },
+            {
+              "no": "125",
+              "ad": "Kerem Can Demir"
+            },
+            {
+              "no": "139",
+              "ad": "Elif Naz Çelik"
+            },
+            {
+              "no": "142",
+              "ad": "Mert Arda Şahin"
+            }
+          ]
+        },
+        {
+          "ad": "7-B Sınıfı",
+          "genelDurum": "uyari",
+          "tahta": "Çalışıyor",
+          "dokunmatik": "Sorunsuz",
+          "isiklar": "Anahtar Temassızlığı",
+          "prizler": "Sorunsuz",
+          "not": "Lamba anahtarı kontrol edilecek.",
+          "program": [
+            {
+              "gun": "Pazartesi",
+              "d1": "Türkçe",
+              "d2": "Matematik",
+              "d3": "Fen Bilimleri",
+              "d4": "Görsel Sanatlar"
+            },
+            {
+              "gun": "Salı",
+              "d1": "Matematik",
+              "d2": "Sosyal Bilgiler",
+              "d3": "İngilizce",
+              "d4": "Bilişim Teknolojileri"
+            },
+            {
+              "gun": "Çarşamba",
+              "d1": "Türkçe",
+              "d2": "Fen Bilimleri",
+              "d3": "Din Kültürü",
+              "d4": "Müzik"
+            },
+            {
+              "gun": "Perşembe",
+              "d1": "Matematik",
+              "d2": "İngilizce",
+              "d3": "Teknoloji ve Tasarım",
+              "d4": "Rehberlik"
+            },
+            {
+              "gun": "Cuma",
+              "d1": "Türkçe",
+              "d2": "Sosyal Bilgiler",
+              "d3": "Beden Eğitimi",
+              "d4": "Seçmeli Ders"
+            }
+          ],
+          "ogrenciler": [
+            {
+              "no": "104",
+              "ad": "Ali Emir Yılmaz"
+            },
+            {
+              "no": "118",
+              "ad": "Zeynep Su Kaya"
+            },
+            {
+              "no": "125",
+              "ad": "Kerem Can Demir"
+            },
+            {
+              "no": "139",
+              "ad": "Elif Naz Çelik"
+            },
+            {
+              "no": "142",
+              "ad": "Mert Arda Şahin"
+            }
+          ]
+        },
+        {
+          "ad": "7-C Sınıfı",
+          "genelDurum": "arizali",
+          "tahta": "Elektrik Yok",
+          "dokunmatik": "Sorunsuz",
+          "isiklar": "Çalışıyor",
+          "prizler": "Prizlerde Enerji Yok",
+          "not": "Sınıf priz sigortası atmış.",
+          "program": [
+            {
+              "gun": "Pazartesi",
+              "d1": "Türkçe",
+              "d2": "Matematik",
+              "d3": "Fen Bilimleri",
+              "d4": "Görsel Sanatlar"
+            },
+            {
+              "gun": "Salı",
+              "d1": "Matematik",
+              "d2": "Sosyal Bilgiler",
+              "d3": "İngilizce",
+              "d4": "Bilişim Teknolojileri"
+            },
+            {
+              "gun": "Çarşamba",
+              "d1": "Türkçe",
+              "d2": "Fen Bilimleri",
+              "d3": "Din Kültürü",
+              "d4": "Müzik"
+            },
+            {
+              "gun": "Perşembe",
+              "d1": "Matematik",
+              "d2": "İngilizce",
+              "d3": "Teknoloji ve Tasarım",
+              "d4": "Rehberlik"
+            },
+            {
+              "gun": "Cuma",
+              "d1": "Türkçe",
+              "d2": "Sosyal Bilgiler",
+              "d3": "Beden Eğitimi",
+              "d4": "Seçmeli Ders"
+            }
+          ],
+          "ogrenciler": [
+            {
+              "no": "104",
+              "ad": "Ali Emir Yılmaz"
+            },
+            {
+              "no": "118",
+              "ad": "Zeynep Su Kaya"
+            },
+            {
+              "no": "125",
+              "ad": "Kerem Can Demir"
+            },
+            {
+              "no": "139",
+              "ad": "Elif Naz Çelik"
+            },
+            {
+              "no": "142",
+              "ad": "Mert Arda Şahin"
+            }
+          ]
+        }
+      ]
+    },
+    "3": {
+      "katAdi": "3. KAT (8. SINIFLAR)",
+      "gorsel": "kat3.jpg",
+      "altyapi": {
+        "sorunVarMi": false,
+        "baslik": "Sorunsuz Aktif",
+        "detay": "Kat altyapısı ve Fen Bilimleri laboratuvarı panosu sorunsuz."
+      },
+      "siniflar": [
+        {
+          "ad": "8-A Sınıfı",
+          "genelDurum": "calisiyor",
+          "tahta": "Çalışıyor",
+          "dokunmatik": "Sorunsuz",
+          "isiklar": "Sorunsuz",
+          "prizler": "Sorunsuz",
+          "not": "LGS hazırlık sınıfı tüm donanımlar sorunsuz.",
+          "program": [
+            {
+              "gun": "Pazartesi",
+              "d1": "Türkçe",
+              "d2": "Matematik",
+              "d3": "Fen Bilimleri",
+              "d4": "Görsel Sanatlar"
+            },
+            {
+              "gun": "Salı",
+              "d1": "Matematik",
+              "d2": "Sosyal Bilgiler",
+              "d3": "İngilizce",
+              "d4": "Bilişim Teknolojileri"
+            },
+            {
+              "gun": "Çarşamba",
+              "d1": "Türkçe",
+              "d2": "Fen Bilimleri",
+              "d3": "Din Kültürü",
+              "d4": "Müzik"
+            },
+            {
+              "gun": "Perşembe",
+              "d1": "Matematik",
+              "d2": "İngilizce",
+              "d3": "Teknoloji ve Tasarım",
+              "d4": "Rehberlik"
+            },
+            {
+              "gun": "Cuma",
+              "d1": "Türkçe",
+              "d2": "Sosyal Bilgiler",
+              "d3": "Beden Eğitimi",
+              "d4": "Seçmeli Ders"
+            }
+          ],
+          "ogrenciler": [
+            {
+              "no": "104",
+              "ad": "Ali Emir Yılmaz"
+            },
+            {
+              "no": "118",
+              "ad": "Zeynep Su Kaya"
+            },
+            {
+              "no": "125",
+              "ad": "Kerem Can Demir"
+            },
+            {
+              "no": "139",
+              "ad": "Elif Naz Çelik"
+            },
+            {
+              "no": "142",
+              "ad": "Mert Arda Şahin"
+            }
+          ]
+        },
+        {
+          "ad": "8-B Sınıfı",
+          "genelDurum": "uyari",
+          "tahta": "Çalışıyor",
+          "dokunmatik": "Kısmi Algılama",
+          "isiklar": "2 Floresan Yanmıyor",
+          "prizler": "Sorunsuz",
+          "not": "Ön sıradaki 2 lamba yenilenecek.",
+          "program": [
+            {
+              "gun": "Pazartesi",
+              "d1": "Türkçe",
+              "d2": "Matematik",
+              "d3": "Fen Bilimleri",
+              "d4": "Görsel Sanatlar"
+            },
+            {
+              "gun": "Salı",
+              "d1": "Matematik",
+              "d2": "Sosyal Bilgiler",
+              "d3": "İngilizce",
+              "d4": "Bilişim Teknolojileri"
+            },
+            {
+              "gun": "Çarşamba",
+              "d1": "Türkçe",
+              "d2": "Fen Bilimleri",
+              "d3": "Din Kültürü",
+              "d4": "Müzik"
+            },
+            {
+              "gun": "Perşembe",
+              "d1": "Matematik",
+              "d2": "İngilizce",
+              "d3": "Teknoloji ve Tasarım",
+              "d4": "Rehberlik"
+            },
+            {
+              "gun": "Cuma",
+              "d1": "Türkçe",
+              "d2": "Sosyal Bilgiler",
+              "d3": "Beden Eğitimi",
+              "d4": "Seçmeli Ders"
+            }
+          ],
+          "ogrenciler": [
+            {
+              "no": "104",
+              "ad": "Ali Emir Yılmaz"
+            },
+            {
+              "no": "118",
+              "ad": "Zeynep Su Kaya"
+            },
+            {
+              "no": "125",
+              "ad": "Kerem Can Demir"
+            },
+            {
+              "no": "139",
+              "ad": "Elif Naz Çelik"
+            },
+            {
+              "no": "142",
+              "ad": "Mert Arda Şahin"
+            }
+          ]
+        },
+        {
+          "ad": "Fen Bilimleri Lab.",
+          "genelDurum": "calisiyor",
+          "tahta": "Çalışıyor",
+          "dokunmatik": "Sorunsuz",
+          "isiklar": "Sorunsuz",
+          "prizler": "Deney Masası Prizleri Aktif",
+          "not": "Sınıf içi tüm donanımlar sorunsuz çalışmaktadır.",
+          "program": [
+            {
+              "gun": "Pazartesi",
+              "d1": "Türkçe",
+              "d2": "Matematik",
+              "d3": "Fen Bilimleri",
+              "d4": "Görsel Sanatlar"
+            },
+            {
+              "gun": "Salı",
+              "d1": "Matematik",
+              "d2": "Sosyal Bilgiler",
+              "d3": "İngilizce",
+              "d4": "Bilişim Teknolojileri"
+            },
+            {
+              "gun": "Çarşamba",
+              "d1": "Türkçe",
+              "d2": "Fen Bilimleri",
+              "d3": "Din Kültürü",
+              "d4": "Müzik"
+            },
+            {
+              "gun": "Perşembe",
+              "d1": "Matematik",
+              "d2": "İngilizce",
+              "d3": "Teknoloji ve Tasarım",
+              "d4": "Rehberlik"
+            },
+            {
+              "gun": "Cuma",
+              "d1": "Türkçe",
+              "d2": "Sosyal Bilgiler",
+              "d3": "Beden Eğitimi",
+              "d4": "Seçmeli Ders"
+            }
+          ],
+          "ogrenciler": [
+            {
+              "no": "104",
+              "ad": "Ali Emir Yılmaz"
+            },
+            {
+              "no": "118",
+              "ad": "Zeynep Su Kaya"
+            },
+            {
+              "no": "125",
+              "ad": "Kerem Can Demir"
+            },
+            {
+              "no": "139",
+              "ad": "Elif Naz Çelik"
+            },
+            {
+              "no": "142",
+              "ad": "Mert Arda Şahin"
+            }
+          ]
+        }
+      ]
+    },
+    "4": {
+      "katAdi": "4. KAT (ATÖLYE & SALONLAR)",
+      "gorsel": "kat4.jpg",
+      "altyapi": {
+        "sorunVarMi": false,
+        "baslik": "Sorunsuz Aktif",
+        "detay": "Bilişim sınıfı, atölyeler ve konferans salonu enerjisi aktif."
+      },
+      "siniflar": [
+        {
+          "ad": "Bilişim Teknolojileri Sınıfı",
+          "genelDurum": "calisiyor",
+          "tahta": "Çalışıyor",
+          "dokunmatik": "Sorunsuz",
+          "isiklar": "Tüm Lambalar Sağlam",
+          "prizler": "20 Bilgisayar Hattı Aktif",
+          "not": "Sınıf içi tüm donanımlar sorunsuz çalışmaktadır.",
+          "program": [
+            {
+              "gun": "Pazartesi",
+              "d1": "Türkçe",
+              "d2": "Matematik",
+              "d3": "Fen Bilimleri",
+              "d4": "Görsel Sanatlar"
+            },
+            {
+              "gun": "Salı",
+              "d1": "Matematik",
+              "d2": "Sosyal Bilgiler",
+              "d3": "İngilizce",
+              "d4": "Bilişim Teknolojileri"
+            },
+            {
+              "gun": "Çarşamba",
+              "d1": "Türkçe",
+              "d2": "Fen Bilimleri",
+              "d3": "Din Kültürü",
+              "d4": "Müzik"
+            },
+            {
+              "gun": "Perşembe",
+              "d1": "Matematik",
+              "d2": "İngilizce",
+              "d3": "Teknoloji ve Tasarım",
+              "d4": "Rehberlik"
+            },
+            {
+              "gun": "Cuma",
+              "d1": "Türkçe",
+              "d2": "Sosyal Bilgiler",
+              "d3": "Beden Eğitimi",
+              "d4": "Seçmeli Ders"
+            }
+          ],
+          "ogrenciler": [
+            {
+              "no": "104",
+              "ad": "Ali Emir Yılmaz"
+            },
+            {
+              "no": "118",
+              "ad": "Zeynep Su Kaya"
+            },
+            {
+              "no": "125",
+              "ad": "Kerem Can Demir"
+            },
+            {
+              "no": "139",
+              "ad": "Elif Naz Çelik"
+            },
+            {
+              "no": "142",
+              "ad": "Mert Arda Şahin"
+            }
+          ]
+        },
+        {
+          "ad": "Teknoloji ve Tasarım Atölyesi",
+          "genelDurum": "uyari",
+          "tahta": "Çalışıyor",
+          "dokunmatik": "Sorunsuz",
+          "isiklar": "Sorunsuz",
+          "prizler": "1 Priz Kapağı Kırık",
+          "not": "Priz kapağı yenilenecek.",
+          "program": [
+            {
+              "gun": "Pazartesi",
+              "d1": "Türkçe",
+              "d2": "Matematik",
+              "d3": "Fen Bilimleri",
+              "d4": "Görsel Sanatlar"
+            },
+            {
+              "gun": "Salı",
+              "d1": "Matematik",
+              "d2": "Sosyal Bilgiler",
+              "d3": "İngilizce",
+              "d4": "Bilişim Teknolojileri"
+            },
+            {
+              "gun": "Çarşamba",
+              "d1": "Türkçe",
+              "d2": "Fen Bilimleri",
+              "d3": "Din Kültürü",
+              "d4": "Müzik"
+            },
+            {
+              "gun": "Perşembe",
+              "d1": "Matematik",
+              "d2": "İngilizce",
+              "d3": "Teknoloji ve Tasarım",
+              "d4": "Rehberlik"
+            },
+            {
+              "gun": "Cuma",
+              "d1": "Türkçe",
+              "d2": "Sosyal Bilgiler",
+              "d3": "Beden Eğitimi",
+              "d4": "Seçmeli Ders"
+            }
+          ],
+          "ogrenciler": [
+            {
+              "no": "104",
+              "ad": "Ali Emir Yılmaz"
+            },
+            {
+              "no": "118",
+              "ad": "Zeynep Su Kaya"
+            },
+            {
+              "no": "125",
+              "ad": "Kerem Can Demir"
+            },
+            {
+              "no": "139",
+              "ad": "Elif Naz Çelik"
+            },
+            {
+              "no": "142",
+              "ad": "Mert Arda Şahin"
+            }
+          ]
+        },
+        {
+          "ad": "Z-Kütüphane & Konferans",
+          "genelDurum": "calisiyor",
+          "tahta": "Projeksiyon Aktif",
+          "dokunmatik": "Yok",
+          "isiklar": "Spot Işıklar Sağlam",
+          "prizler": "Sahne Prizleri Aktif",
+          "not": "Sınıf içi tüm donanımlar sorunsuz çalışmaktadır.",
+          "program": [
+            {
+              "gun": "Pazartesi",
+              "d1": "Türkçe",
+              "d2": "Matematik",
+              "d3": "Fen Bilimleri",
+              "d4": "Görsel Sanatlar"
+            },
+            {
+              "gun": "Salı",
+              "d1": "Matematik",
+              "d2": "Sosyal Bilgiler",
+              "d3": "İngilizce",
+              "d4": "Bilişim Teknolojileri"
+            },
+            {
+              "gun": "Çarşamba",
+              "d1": "Türkçe",
+              "d2": "Fen Bilimleri",
+              "d3": "Din Kültürü",
+              "d4": "Müzik"
+            },
+            {
+              "gun": "Perşembe",
+              "d1": "Matematik",
+              "d2": "İngilizce",
+              "d3": "Teknoloji ve Tasarım",
+              "d4": "Rehberlik"
+            },
+            {
+              "gun": "Cuma",
+              "d1": "Türkçe",
+              "d2": "Sosyal Bilgiler",
+              "d3": "Beden Eğitimi",
+              "d4": "Seçmeli Ders"
+            }
+          ],
+          "ogrenciler": [
+            {
+              "no": "104",
+              "ad": "Ali Emir Yılmaz"
+            },
+            {
+              "no": "118",
+              "ad": "Zeynep Su Kaya"
+            },
+            {
+              "no": "125",
+              "ad": "Kerem Can Demir"
+            },
+            {
+              "no": "139",
+              "ad": "Elif Naz Çelik"
+            },
+            {
+              "no": "142",
+              "ad": "Mert Arda Şahin"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

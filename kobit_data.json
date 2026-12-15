@@ -1,14 +1,10 @@
 {
   "okul_adi": "KOBİT Ortaokulu",
   "alt_baslik": "Kat Bazlı Okul Bilgi ve Takip Sistemi",
-  "son_guncelleme": "13.12.2026 21:01:53",
+  "son_guncelleme": "15.12.2026 23:26:45",
   "logolar": {
     "sol_logo": "",
     "sag_logo": ""
-  },
-  "sifreler": {
-    "mudur": "1234",
-    "yardimci": "1234"
   },
   "ogretmenler": [
     {
@@ -165,6 +161,21 @@
     }
   },
   "islem_gecmisi": [
+    {
+      "zaman": "15.12.2026 23:26:45",
+      "kullanici": "Okul Müdürü",
+      "islem": "Okul ve GitHub bağlantı ayarları güncellendi."
+    },
+    {
+      "zaman": "15.12.2026 23:25:46",
+      "kullanici": "Okul Müdürü",
+      "islem": "Salı nöbetçi öğretmenleri güncellendi."
+    },
+    {
+      "zaman": "15.12.2026 23:25:21",
+      "kullanici": "Okul Müdürü",
+      "islem": "Okul Müdürü oturumu açıldı."
+    },
     {
       "zaman": "13.12.2026 21:01:03",
       "kullanici": "Okul Müdürü",

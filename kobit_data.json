@@ -1,16 +1,12 @@
 {
   "okul_adi": "KOBİT Ortaokulu",
   "alt_baslik": "Kat Bazlı Okul Bilgi ve Takip Sistemi",
-  "son_guncelleme": "15.12.2026 23:44:58",
+  "son_guncelleme": "16.12.2026 00:05:35",
   "logolar": {
-    "sol_logo": "C:\\Users\\Ağaçkesen\\Desktop\\umut baba piro\\cod\\pyhton\\kobit\\kobit_logolar\\sol_logo.png",
-    "sag_logo": "C:\\Users\\Ağaçkesen\\Desktop\\umut baba piro\\cod\\pyhton\\kobit\\kobit_logolar\\sag_logo.png"
+    "sol_logo": "",
+    "sag_logo": ""
   },
   "ogretmenler": [
-    {
-      "ad": "Güngör Işık",
-      "brans": "Beden Eğitimi ve Spor Öğretmeni"
-    },
     {
       "ad": "Ahmet Yılmaz",
       "brans": "Beden Eğitimi ve Spor Öğretmeni"
@@ -42,16 +38,12 @@
     {
       "ad": "Fatma Şahin",
       "brans": "Din Kültürü ve Ahlak Bilgisi Öğretmeni"
-    },
-    {
-      "ad": "Emre Yıldız",
-      "brans": "Teknoloji ve Tasarım Öğretmeni"
     }
   ],
   "nobet_programi": {
     "Pazartesi": {
       "zemin": {
-        "ad": "Güngör Işık",
+        "ad": "Ahmet Yılmaz",
         "brans": "Beden Eğitimi ve Spor Öğretmeni"
       },
       "1": {
@@ -73,74 +65,52 @@
     },
     "Salı": {
       "zemin": {
-        "ad": "Güngör Işık",
-        "brans": "Beden Eğitimi ve Spor Öğretmeni"
+        "ad": "Elif Arslan",
+        "brans": "İngilizce Öğretmeni"
       },
       "1": {
-        "ad": "Fatma Şahin",
-        "brans": "Din Kültürü ve Ahlak Bilgisi Öğretmeni"
-      },
-      "2": {
         "ad": "Mustafa Aydın",
         "brans": "Bilişim Teknolojileri Öğretmeni"
       },
-      "3": {
+      "2": {
         "ad": "Fatma Şahin",
         "brans": "Din Kültürü ve Ahlak Bilgisi Öğretmeni"
       },
+      "3": {
+        "ad": "Ahmet Yılmaz",
+        "brans": "Beden Eğitimi ve Spor Öğretmeni"
+      },
       "4": {
-        "ad": "Emre Yıldız",
-        "brans": "Teknoloji ve Tasarım Öğretmeni"
+        "ad": "Ayşe Kaya",
+        "brans": "Matematik Öğretmeni"
       }
     },
     "Çarşamba": {
       "zemin": {
-        "ad": "Ayşe Kaya",
-        "brans": "Matematik Öğretmeni"
-      },
-      "1": {
-        "ad": "Güngör Işık",
-        "brans": "Beden Eğitimi ve Spor Öğretmeni"
-      },
-      "2": {
         "ad": "Zeynep Çelik",
         "brans": "Türkçe Öğretmeni"
       },
-      "3": {
+      "1": {
         "ad": "Mehmet Demir",
         "brans": "Fen Bilimleri Öğretmeni"
       },
-      "4": {
+      "2": {
+        "ad": "Burak Özkan",
+        "brans": "Sosyal Bilgiler Öğretmeni"
+      },
+      "3": {
         "ad": "Elif Arslan",
         "brans": "İngilizce Öğretmeni"
+      },
+      "4": {
+        "ad": "Mustafa Aydın",
+        "brans": "Bilişim Teknolojileri Öğretmeni"
       }
     },
     "Perşembe": {
       "zemin": {
-        "ad": "Burak Özkan",
-        "brans": "Sosyal Bilgiler Öğretmeni"
-      },
-      "1": {
-        "ad": "Mustafa Aydın",
-        "brans": "Bilişim Teknolojileri Öğretmeni"
-      },
-      "2": {
-        "ad": "Güngör Işık",
-        "brans": "Beden Eğitimi ve Spor Öğretmeni"
-      },
-      "3": {
-        "ad": "Emre Yıldız",
-        "brans": "Teknoloji ve Tasarım Öğretmeni"
-      },
-      "4": {
         "ad": "Fatma Şahin",
         "brans": "Din Kültürü ve Ahlak Bilgisi Öğretmeni"
-      }
-    },
-    "Cuma": {
-      "zemin": {
-        "ad": "Zeynep Çelik",
-        "brans": "Türkçe Öğretmeni"
       },
       "1": {
         "ad": "Ahmet Yılmaz",
@@ -151,125 +121,52 @@
         "brans": "Matematik Öğretmeni"
       },
       "3": {
-        "ad": "Güngör Işık",
-        "brans": "Beden Eğitimi ve Spor Öğretmeni"
-      },
-      "4": {
         "ad": "Mehmet Demir",
         "brans": "Fen Bilimleri Öğretmeni"
+      },
+      "4": {
+        "ad": "Zeynep Çelik",
+        "brans": "Türkçe Öğretmeni"
+      }
+    },
+    "Cuma": {
+      "zemin": {
+        "ad": "Burak Özkan",
+        "brans": "Sosyal Bilgiler Öğretmeni"
+      },
+      "1": {
+        "ad": "Elif Arslan",
+        "brans": "İngilizce Öğretmeni"
+      },
+      "2": {
+        "ad": "Mustafa Aydın",
+        "brans": "Bilişim Teknolojileri Öğretmeni"
+      },
+      "3": {
+        "ad": "Fatma Şahin",
+        "brans": "Din Kültürü ve Ahlak Bilgisi Öğretmeni"
+      },
+      "4": {
+        "ad": "Ahmet Yılmaz",
+        "brans": "Beden Eğitimi ve Spor Öğretmeni"
       }
     }
   },
   "islem_gecmisi": [
     {
-      "zaman": "15.12.2026 23:44:58",
-      "kullanici": "Okul Müdürü",
-      "islem": "Salı nöbetçi öğretmenleri güncellendi."
-    },
-    {
-      "zaman": "15.12.2026 23:41:54",
-      "kullanici": "Okul Müdürü",
-      "islem": "Salı nöbetçi öğretmenleri güncellendi."
-    },
-    {
-      "zaman": "15.12.2026 23:41:06",
-      "kullanici": "Okul Müdürü",
-      "islem": "Okul Müdürü oturumu açıldı."
-    },
-    {
-      "zaman": "15.12.2026 23:39:45",
-      "kullanici": "Okul Müdürü",
-      "islem": "Salı nöbetçi öğretmenleri güncellendi."
-    },
-    {
-      "zaman": "15.12.2026 23:39:26",
-      "kullanici": "Okul Müdürü",
-      "islem": "Salı nöbetçi öğretmenleri güncellendi."
-    },
-    {
-      "zaman": "15.12.2026 23:39:18",
-      "kullanici": "Okul Müdürü",
-      "islem": "Okul Müdürü oturumu açıldı."
-    },
-    {
-      "zaman": "15.12.2026 23:39:03",
-      "kullanici": "Okul Müdürü",
-      "islem": "Salı nöbetçi öğretmenleri güncellendi."
-    },
-    {
-      "zaman": "15.12.2026 23:38:30",
-      "kullanici": "Okul Müdürü",
-      "islem": "Salı nöbetçi öğretmenleri güncellendi."
-    },
-    {
-      "zaman": "15.12.2026 23:38:24",
-      "kullanici": "Okul Müdürü",
-      "islem": "Salı nöbetçi öğretmenleri güncellendi."
-    },
-    {
-      "zaman": "15.12.2026 23:38:03",
-      "kullanici": "Okul Müdürü",
-      "islem": "Okul Müdürü oturumu açıldı."
-    },
-    {
-      "zaman": "15.12.2026 23:32:51",
-      "kullanici": "Okul Müdürü",
-      "islem": "Salı nöbetçi öğretmenleri güncellendi."
-    },
-    {
-      "zaman": "15.12.2026 23:30:12",
-      "kullanici": "Okul Müdürü",
-      "islem": "Salı nöbetçi öğretmenleri güncellendi."
-    },
-    {
-      "zaman": "15.12.2026 23:29:52",
-      "kullanici": "Okul Müdürü",
-      "islem": "Okul Müdürü oturumu açıldı."
-    },
-    {
-      "zaman": "15.12.2026 23:27:27",
-      "kullanici": "Okul Müdürü",
-      "islem": "Logo güncellendi: milli.png"
-    },
-    {
-      "zaman": "15.12.2026 23:27:24",
-      "kullanici": "Okul Müdürü",
-      "islem": "Logo güncellendi: eso.png"
-    },
-    {
-      "zaman": "15.12.2026 23:27:16",
-      "kullanici": "Okul Müdürü",
-      "islem": "Salı nöbetçi öğretmenleri güncellendi."
-    },
-    {
-      "zaman": "15.12.2026 23:26:59",
-      "kullanici": "Okul Müdürü",
-      "islem": "Salı nöbetçi öğretmenleri güncellendi."
-    },
-    {
-      "zaman": "15.12.2026 23:26:45",
+      "zaman": "16.12.2026 00:05:35",
       "kullanici": "Okul Müdürü",
       "islem": "Okul ve GitHub bağlantı ayarları güncellendi."
     },
     {
-      "zaman": "15.12.2026 23:25:46",
-      "kullanici": "Okul Müdürü",
-      "islem": "Salı nöbetçi öğretmenleri güncellendi."
-    },
-    {
-      "zaman": "15.12.2026 23:25:21",
+      "zaman": "16.12.2026 00:04:38",
       "kullanici": "Okul Müdürü",
       "islem": "Okul Müdürü oturumu açıldı."
     },
     {
-      "zaman": "13.12.2026 21:01:03",
-      "kullanici": "Okul Müdürü",
-      "islem": "Okul Müdürü oturumu açıldı."
-    },
-    {
-      "zaman": "13.12.2026 21:00",
+      "zaman": "16.12.2026 00:04",
       "kullanici": "Sistem",
-      "islem": "kobit_data.json veritabanı oluşturuldu."
+      "islem": "kobit_data.json veritabanı hazırlandı."
     }
   ],
   "katlar": {
@@ -339,14 +236,6 @@
             {
               "no": "125",
               "ad": "Kerem Can Demir"
-            },
-            {
-              "no": "139",
-              "ad": "Elif Naz Çelik"
-            },
-            {
-              "no": "142",
-              "ad": "Mert Arda Şahin"
             }
           ]
         },
@@ -407,14 +296,6 @@
             {
               "no": "125",
               "ad": "Kerem Can Demir"
-            },
-            {
-              "no": "139",
-              "ad": "Elif Naz Çelik"
-            },
-            {
-              "no": "142",
-              "ad": "Mert Arda Şahin"
             }
           ]
         },
@@ -475,14 +356,6 @@
             {
               "no": "125",
               "ad": "Kerem Can Demir"
-            },
-            {
-              "no": "139",
-              "ad": "Elif Naz Çelik"
-            },
-            {
-              "no": "142",
-              "ad": "Mert Arda Şahin"
             }
           ]
         }
@@ -554,14 +427,6 @@
             {
               "no": "125",
               "ad": "Kerem Can Demir"
-            },
-            {
-              "no": "139",
-              "ad": "Elif Naz Çelik"
-            },
-            {
-              "no": "142",
-              "ad": "Mert Arda Şahin"
             }
           ]
         },
@@ -622,14 +487,6 @@
             {
               "no": "125",
               "ad": "Kerem Can Demir"
-            },
-            {
-              "no": "139",
-              "ad": "Elif Naz Çelik"
-            },
-            {
-              "no": "142",
-              "ad": "Mert Arda Şahin"
             }
           ]
         },
@@ -690,14 +547,6 @@
             {
               "no": "125",
               "ad": "Kerem Can Demir"
-            },
-            {
-              "no": "139",
-              "ad": "Elif Naz Çelik"
-            },
-            {
-              "no": "142",
-              "ad": "Mert Arda Şahin"
             }
           ]
         }
@@ -769,14 +618,6 @@
             {
               "no": "125",
               "ad": "Kerem Can Demir"
-            },
-            {
-              "no": "139",
-              "ad": "Elif Naz Çelik"
-            },
-            {
-              "no": "142",
-              "ad": "Mert Arda Şahin"
             }
           ]
         },
@@ -837,14 +678,6 @@
             {
               "no": "125",
               "ad": "Kerem Can Demir"
-            },
-            {
-              "no": "139",
-              "ad": "Elif Naz Çelik"
-            },
-            {
-              "no": "142",
-              "ad": "Mert Arda Şahin"
             }
           ]
         },
@@ -905,14 +738,6 @@
             {
               "no": "125",
               "ad": "Kerem Can Demir"
-            },
-            {
-              "no": "139",
-              "ad": "Elif Naz Çelik"
-            },
-            {
-              "no": "142",
-              "ad": "Mert Arda Şahin"
             }
           ]
         }
@@ -984,14 +809,6 @@
             {
               "no": "125",
               "ad": "Kerem Can Demir"
-            },
-            {
-              "no": "139",
-              "ad": "Elif Naz Çelik"
-            },
-            {
-              "no": "142",
-              "ad": "Mert Arda Şahin"
             }
           ]
         },
@@ -1052,14 +869,6 @@
             {
               "no": "125",
               "ad": "Kerem Can Demir"
-            },
-            {
-              "no": "139",
-              "ad": "Elif Naz Çelik"
-            },
-            {
-              "no": "142",
-              "ad": "Mert Arda Şahin"
             }
           ]
         },
@@ -1120,14 +929,6 @@
             {
               "no": "125",
               "ad": "Kerem Can Demir"
-            },
-            {
-              "no": "139",
-              "ad": "Elif Naz Çelik"
-            },
-            {
-              "no": "142",
-              "ad": "Mert Arda Şahin"
             }
           ]
         }
@@ -1199,14 +1000,6 @@
             {
               "no": "125",
               "ad": "Kerem Can Demir"
-            },
-            {
-              "no": "139",
-              "ad": "Elif Naz Çelik"
-            },
-            {
-              "no": "142",
-              "ad": "Mert Arda Şahin"
             }
           ]
         },
@@ -1267,14 +1060,6 @@
             {
               "no": "125",
               "ad": "Kerem Can Demir"
-            },
-            {
-              "no": "139",
-              "ad": "Elif Naz Çelik"
-            },
-            {
-              "no": "142",
-              "ad": "Mert Arda Şahin"
             }
           ]
         },
@@ -1335,14 +1120,6 @@
             {
               "no": "125",
               "ad": "Kerem Can Demir"
-            },
-            {
-              "no": "139",
-              "ad": "Elif Naz Çelik"
-            },
-            {
-              "no": "142",
-              "ad": "Mert Arda Şahin"
             }
           ]
         }
